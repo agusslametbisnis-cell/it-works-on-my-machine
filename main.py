@@ -18,6 +18,9 @@ LINE = (
 def main():
     assert 1 <= len(LINE) <= 200, f"line must be 1-200 chars, got {len(LINE)}"
     assert "\n" not in LINE, "entry must be a single line"
+    # Scorer validity: not only white space; brief bans lists/threads.
+    assert LINE.strip(), "entry must not be only white space"
+    assert not LINE.lstrip().startswith(("-", "*", "1.")), "no lists allowed"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
